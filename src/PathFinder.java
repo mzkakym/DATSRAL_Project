@@ -1,7 +1,3 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-
 // BFS pathfinding to find shortest path
 public class PathFinder {
     private Graph graph;
@@ -17,7 +13,7 @@ public class PathFinder {
     }
 
     // Finds the shortest path between two places using BFS.
-    public ArrayList<Place> findPath(Place start, Place end) {
+    public MyList<Place> findPath(Place start, Place end) {
         if (graph == null || start == null || end == null) {
             return null;
         }
@@ -30,7 +26,7 @@ public class PathFinder {
         }
 
         if (startIdx == endIdx) {
-            ArrayList<Place> single = new ArrayList<>();
+            MyList<Place> single = new MyList<>();
             single.add(start);
             return single;
         }
@@ -38,7 +34,9 @@ public class PathFinder {
         int n = store.size();
         boolean[] visited = new boolean[n];
         int[] cameFrom = new int[n];
-        Arrays.fill(cameFrom, -1);
+        for (int i = 0; i < n; i++) {
+            cameFrom[i] = -1;
+        }
 
         MyQueue<Integer> queue = new MyQueue<>(n);
         queue.offer(startIdx);
@@ -52,7 +50,9 @@ public class PathFinder {
                 break;
             }
 
-            for (int neighbor : graph.getNeighbors(current)) {
+            MyList<Integer> neighbors = graph.getNeighbors(current);
+            for (int q = 0; q < neighbors.size(); q++) {
+                int neighbor = neighbors.get(q);
                 if (!visited[neighbor]) {
                     visited[neighbor] = true;
                     cameFrom[neighbor] = current;
@@ -69,8 +69,8 @@ public class PathFinder {
     }
 
     // Builds the path from the cameFrom array
-    private ArrayList<Place> buildPath(int[] cameFrom, int startIndex, int endIndex) {
-        ArrayList<Place> path = new ArrayList<>();
+    private MyList<Place> buildPath(int[] cameFrom, int startIndex, int endIndex) {
+        MyList<Place> path = new MyList<>();
         int curr = endIndex;
 
         while (curr != -1) {
@@ -81,7 +81,7 @@ public class PathFinder {
             curr = cameFrom[curr];
         }
 
-        Collections.reverse(path);
+        path.reverse();
         return path;
     }
 }
