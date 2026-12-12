@@ -1,6 +1,5 @@
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Scanner;
 
 // Handles user interaction and runs the main text menu loop.
@@ -108,7 +107,7 @@ public class Menu {
         Place end = askForPlace("Enter ending place: ");
         if (end == null) return;
 
-        ArrayList<Place> path = finder.findPath(start, end);
+        MyList<Place> path = finder.findPath(start, end);
 
         if (path == null || path.isEmpty()) {
             System.out.println("No route connects '" + start.getName()
