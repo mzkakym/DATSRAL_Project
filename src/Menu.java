@@ -27,7 +27,8 @@ public class Menu {
             try {
                 choice = Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Enter a menu number from 1 to 5.");
+                System.out.println(
+                        "Invalid input. Enter a menu number from 1 to 5.");
                 choice = -1;
                 continue;
             }
@@ -77,9 +78,11 @@ public class Menu {
         } catch (IOException e) {
             if (e instanceof FileNotFoundException) {
                 System.out.println("Map file '" + DEFAULT_MAP_FILE
-                        + "' was not found. Make sure it is in the program's working directory.");
+                        + "' was not found. Make sure it is in the "
+                        + "program's working directory.");
             } else {
-                System.out.println("Could not load map file '" + DEFAULT_MAP_FILE
+                System.out.println("Could not load map file '"
+                        + DEFAULT_MAP_FILE
                         + "': " + e.getMessage());
             }
         }
@@ -88,7 +91,8 @@ public class Menu {
     // Prints all loaded campus places in alphabetical order.
     private void listPlaces() {
         if (store.isEmpty()) {
-            System.out.println("No places are available. Load a map first using option 1.");
+            System.out.println("No places are available. "
+                    + "Load a map first using option 1.");
             return;
         }
         store.printSorted();
@@ -97,7 +101,8 @@ public class Menu {
     // Finds and prints the shortest path between two user-entered places.
     private void showPath() {
         if (store.isEmpty() || graph == null) {
-            System.out.println("No map is loaded. Load a map first using option 1.");
+            System.out.println(
+                    "No map is loaded. Load a map first using option 1.");
             return;
         }
 
@@ -142,7 +147,8 @@ public class Menu {
     // Asks for a root place and prints a full visualization of the graph.
     private void visualizeGraph() {
         if (store.isEmpty() || graph == null) {
-            System.out.println("No map is loaded. Load a map first using option 1.");
+            System.out.println(
+                    "No map is loaded. Load a map first using option 1.");
             return;
         }
         System.out.print("Enter a root place for the layered view "

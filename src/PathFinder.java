@@ -69,7 +69,8 @@ public class PathFinder {
     }
 
     // Builds the path from the cameFrom array
-    private MyList<Place> buildPath(int[] cameFrom, int startIndex, int endIndex) {
+    private MyList<Place> buildPath(int[] cameFrom, int startIndex,
+                                    int endIndex) {
         MyList<Place> path = new MyList<>();
         int curr = endIndex;
 

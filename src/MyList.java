@@ -71,7 +71,8 @@ public class MyList<T> {
 
     private void checkIndex(int index) {
         if (index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
+            throw new IndexOutOfBoundsException(
+                    "Index " + index + ", size " + size);
         }
     }
 

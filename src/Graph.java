@@ -11,7 +11,7 @@ public class Graph {
         }
     }
 
-    // Adds an edge (road) between two places in the graph.
+    // Adds an edge between two places in the graph.
     public boolean addEdge(String from, String to) {
         int u = store.indexOf(from);
         int v = store.indexOf(to);
@@ -30,7 +30,7 @@ public class Graph {
         }
         return true;
     }
-    // Returns the neighbors (connected places) of a given place index.
+    // Returns the neighbors of a given place index.
     public MyList<Integer> getNeighbors(int index) {
         if (index < 0 || index >= adjacency.size()) {
             return new MyList<>();
@@ -68,7 +68,8 @@ public class Graph {
             for (int k = 0; k < row.size(); k++) {
                 int v = row.get(k);
                 if (u < v) {
-                    edges.add(store.get(u).getName() + " -- " + store.get(v).getName());
+                    edges.add(store.get(u).getName() + " -- "
+                            + store.get(v).getName());
                 }
             }
         }
@@ -114,13 +115,15 @@ public class Graph {
                     queue.offer(nb);
                     if (dist[nb] > maxDist) maxDist = dist[nb];
                 } else if (dist[nb] == dist[cur] + 1) {
-                    parents.get(nb).add(cur); // same-level parent = cycle edge
+                    parents.get(nb).add(cur);
                 }
             }
         }
 
-        System.out.println("Layered view rooted at: " + store.get(root).getName());
-        System.out.println("==================================================");
+        System.out.println("Layered view rooted at: "
+                + store.get(root).getName());
+        System.out.println("========================="
+                + "=========================");
         for (int level = 0; level <= maxDist; level++) {
             System.out.println("Level " + level + ":");
             for (int i = 0; i < n; i++) {
@@ -161,7 +164,7 @@ public class Graph {
             System.out.println("(all places reachable)");
         }
     }
-    // Prints adjacency, edge list, and a layered view for convenience.
+    // Prints adjacency, edge list, and a layered view
     public void visualize(String rootName) {
         System.out.println("\n=== Adjacency list ===");
         printGraph();

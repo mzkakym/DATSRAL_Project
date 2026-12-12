@@ -53,7 +53,8 @@ public class PlaceStore {
         for (int i = 1; i < copy.length; i++) {
             Place key = copy[i];
             int j = i - 1;
-            while (j >= 0 && copy[j].getName().compareToIgnoreCase(key.getName()) > 0) {
+            while (j >= 0 && copy[j].getName()
+                    .compareToIgnoreCase(key.getName()) > 0) {
                 copy[j + 1] = copy[j];
                 j--;
             }
@@ -64,7 +65,8 @@ public class PlaceStore {
 
     public Place get(int index) {
         if (index < 0 || index >= count) {
-            throw new IndexOutOfBoundsException("Index " + index + ", size " + count);
+            throw new IndexOutOfBoundsException(
+                    "Index " + index + ", size " + count);
         }
         return places[index];
     }

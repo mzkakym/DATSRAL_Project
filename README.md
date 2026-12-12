@@ -77,10 +77,10 @@ Load the map (option 1) before using options 2 to 4.
 
 ## Who wrote each part
 
-| Name                    | Part 1                    | Part 2                  |
-|-------------------------|---------------------------|-------------------------|
-| Tungol, Jude Daniel     | Queue                     | BFS + Campus Map File   |
-| Geron, Kyle Benjamin    | Array/list (place storage)| Sorting                 |
-| Ricamora, Aethan Kirby  | Graph                     | File Reading + Menu     |
+| Name                   | Part 1                     | Part 2                |
+|------------------------|----------------------------|-----------------------|
+| Tungol, Jude Daniel    | Queue                      | BFS + Campus Map File |
+| Geron, Kyle Benjamin   | Array/list (place storage) | Sorting               |
+| Ricamora, Aethan Kirby | Graph                      | File Reading + Menu   |
 
 fuwari
