@@ -1,11 +1,10 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class MapFileReader {
     public static Graph load(String filename, PlaceStore store) throws IOException {
-        ArrayList<String[]> rows = new ArrayList<>();
+        MyList<String[]> rows = new MyList<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
             String line;
@@ -29,13 +28,15 @@ public class MapFileReader {
             }
         }
 
-        for (String[] row : rows) {
+        for (int r = 0; r < rows.size(); r++) {
+            String[] row = rows.get(r);
             store.add(new Place(row[0]));
             store.add(new Place(row[1]));
         }
 
         Graph graph = new Graph(store);
-        for (String[] row : rows) {
+        for (int r = 0; r < rows.size(); r++) {
+            String[] row = rows.get(r);
             graph.addEdge(row[0], row[1]);
         }
         return graph;
