@@ -1,16 +1,13 @@
-import java.util.ArrayList;
-import java.util.Collections;
-
 // Represents a graph of places and their connections (roads).
 public class Graph {
     private final PlaceStore store;
-    private final ArrayList<ArrayList<Integer>> adjacency;
+    private final MyList<MyList<Integer>> adjacency;
 
     public Graph(PlaceStore store) {
         this.store = store;
-        this.adjacency = new ArrayList<>();
+        this.adjacency = new MyList<>();
         for (int i = 0; i < store.size(); i++) {
-            this.adjacency.add(new ArrayList<>());
+            this.adjacency.add(new MyList<>());
         }
     }
 
@@ -25,18 +22,18 @@ public class Graph {
 
         if (!adjacency.get(u).contains(v)) {
             adjacency.get(u).add(v);
-            Collections.sort(adjacency.get(u));
+            adjacency.get(u).insertionSort();
         }
         if (!adjacency.get(v).contains(u)) {
             adjacency.get(v).add(u);
-            Collections.sort(adjacency.get(v));
+            adjacency.get(v).insertionSort();
         }
         return true;
     }
     // Returns the neighbors (connected places) of a given place index.
-    public ArrayList<Integer> getNeighbors(int index) {
+    public MyList<Integer> getNeighbors(int index) {
         if (index < 0 || index >= adjacency.size()) {
-            return new ArrayList<>();
+            return new MyList<>();
         }
         return adjacency.get(index);
     }
@@ -51,7 +48,7 @@ public class Graph {
         int edgeCount = 0;
         for (int i = 0; i < adjacency.size(); i++) {
             System.out.print(store.get(i).getName() + " -> ");
-            ArrayList<Integer> neighbors = adjacency.get(i);
+            MyList<Integer> neighbors = adjacency.get(i);
             edgeCount += neighbors.size();
             for (int j = 0; j < neighbors.size(); j++) {
                 System.out.print(store.get(neighbors.get(j)).getName());
@@ -65,17 +62,20 @@ public class Graph {
     }
     // Prints every undirected edge once, sorted.
     public void printEdges() {
-        ArrayList<String> edges = new ArrayList<>();
+        MyList<String> edges = new MyList<>();
         for (int u = 0; u < adjacency.size(); u++) {
-            for (int v : adjacency.get(u)) {
+            MyList<Integer> row = adjacency.get(u);
+            for (int k = 0; k < row.size(); k++) {
+                int v = row.get(k);
                 if (u < v) {
                     edges.add(store.get(u).getName() + " -- " + store.get(v).getName());
                 }
             }
         }
-        Collections.sort(edges);
+        edges.insertionSort();
         System.out.println("Edges (" + edges.size() + "):");
-        for (String e : edges) {
+        for (int i = 0; i < edges.size(); i++) {
+            String e = edges.get(i);
             System.out.println("  " + e);
         }
     }
@@ -92,10 +92,10 @@ public class Graph {
 
         int n = adjacency.size();
         int[] dist = new int[n];
-        ArrayList<ArrayList<Integer>> parents = new ArrayList<>();
+        MyList<MyList<Integer>> parents = new MyList<>();
         for (int i = 0; i < n; i++) {
             dist[i] = -1;
-            parents.add(new ArrayList<>());
+            parents.add(new MyList<>());
         }
 
         MyQueue<Integer> queue = new MyQueue<>(n);
@@ -105,7 +105,9 @@ public class Graph {
         int maxDist = 0;
         while (!queue.isEmpty()) {
             int cur = queue.poll();
-            for (int nb : adjacency.get(cur)) {
+            MyList<Integer> nbs = adjacency.get(cur);
+            for (int q = 0; q < nbs.size(); q++) {
+                int nb = nbs.get(q);
                 if (dist[nb] == -1) {
                     dist[nb] = dist[cur] + 1;
                     parents.get(nb).add(cur);
@@ -131,7 +133,7 @@ public class Graph {
                     sb.append("  (root)");
                 } else {
                     sb.append("  <- ");
-                    ArrayList<Integer> ps = parents.get(i);
+                    MyList<Integer> ps = parents.get(i);
                     for (int k = 0; k < ps.size(); k++) {
                         sb.append(store.get(ps.get(k)).getName());
                         if (k < ps.size() - 1) sb.append(", ");
