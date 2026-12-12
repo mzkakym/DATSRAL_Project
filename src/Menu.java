@@ -147,10 +147,10 @@ public class Menu {
             return;
         }
         System.out.print("Enter a root place for the layered view "
-                + "(press Enter for 'Taft-Avenue'): ");
+                + "(press Enter for 'Amphitheater'): ");
         String rootName = scanner.nextLine().trim();
         if (rootName.isEmpty()) {
-            rootName = "Taft-Avenue";
+            rootName = "Amphitheater";
         }
         if (store.find(rootName) == null) {
             System.out.println("Cannot visualize: root place '" + rootName
